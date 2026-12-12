@@ -2,8 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
         android:allowBackup="false"
-        android:label="WorkBalance"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:icon="@drawable/ic_workbalance"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.WorkBalance">
         <activity
             android:name=".MainActivity"
             android:exported="true"

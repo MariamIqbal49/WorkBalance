@@ -3,44 +3,60 @@ package com.workbalance.app;
 import android.app.Activity;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Button;
 
 public final class MainActivity extends Activity {
+    private LinearLayout page;
+
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        showRoles();
+    }
 
-        LinearLayout page = new LinearLayout(this);
-        page.setGravity(Gravity.CENTER);
+    private void showRoles() {
+        page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
-        page.setPadding(32, 32, 32, 32);
-        page.setBackgroundColor(Color.rgb(245, 248, 250));
+        page.setPadding(28, 48, 28, 28);
+        page.setBackgroundColor(getColor(R.color.wb_surface));
 
-        TextView logo = new TextView(this);
-        logo.setText("WB");
-        logo.setTextColor(Color.WHITE);
-        logo.setTextSize(28);
-        logo.setGravity(Gravity.CENTER);
-        logo.setBackgroundColor(Color.rgb(20, 66, 78));
-        page.addView(logo, new LinearLayout.LayoutParams(96, 96));
-
-        TextView title = new TextView(this);
-        title.setText("WorkBalance");
-        title.setTextColor(Color.rgb(20, 66, 78));
-        title.setTextSize(32);
-        title.setGravity(Gravity.CENTER);
-        title.setPadding(0, 24, 0, 8);
+        TextView title = label("Choose your role", 28, R.color.wb_navy);
         page.addView(title);
-
         TextView welcome = new TextView(this);
-        welcome.setText("A better balance at work");
-        welcome.setTextColor(Color.DKGRAY);
-        welcome.setTextSize(16);
-        welcome.setGravity(Gravity.CENTER);
+        welcome.setText("WorkBalance brings your team together.");
+        welcome.setTextColor(getColor(R.color.muted));
+        welcome.setPadding(0, 8, 0, 24);
         page.addView(welcome);
 
+        for (String role : new String[] {"HR", "Manager", "Finance", "Employee"}) {
+            Button button = new Button(this);
+            button.setText(role);
+            button.setTextColor(Color.WHITE);
+            button.setBackgroundTintList(getColorStateList(R.color.wb_teal));
+            button.setOnClickListener(v -> showRole(role));
+            page.addView(button, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 56));
+        }
         setContentView(page);
+    }
+
+    private TextView label(String text, int size, int color) {
+        TextView view = new TextView(this);
+        view.setText(text);
+        view.setTextSize(size);
+        view.setTextColor(getColor(color));
+        return view;
+    }
+
+    private void showRole(String role) {
+        page.removeAllViews();
+        page.addView(label(role + " workspace", 26, R.color.wb_navy));
+        page.addView(label("Role selected", 16, R.color.muted));
+        Button back = new Button(this);
+        back.setText("Choose another role");
+        back.setOnClickListener(v -> showRoles());
+        page.addView(back);
     }
 }

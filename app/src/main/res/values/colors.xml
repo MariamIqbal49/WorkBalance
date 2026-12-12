@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="wb_surface">#F4F7FB</color>
+    <color name="wb_teal">#087E85</color>
+    <color name="wb_navy">#172A3B</color>
+    <color name="wb_white">#FFFFFF</color>
+    <color name="identity_text">#B6E6E0</color>
+    <color name="action_background">#087E85</color>
+    <color name="card_border">#E4EAF0</color>
+    <color name="secondary_surface">#E0F4EF</color>
+    <color name="secondary_text">#065D65</color>
+    <color name="muted">#62768B</color>
+    <color name="auth_start">#20374F</color>
+    <color name="auth_mid">#164E61</color>
+    <color name="auth_end">#137F79</color>
+    <color name="rose">#DB6479</color>
+    <color name="blue">#467BD8</color>
+    <color name="amber">#E5A137</color>
+    <color name="purple">#9369D5</color>
+    <color name="green">#159F93</color>
+    <color name="hr">#09867D</color>
+    <color name="hr_light">#E2F5F0</color>
+    <color name="hr_line">#C5E9DE</color>
+    <color name="manager">#4774C8</color>
+    <color name="manager_light">#E9F1FF</color>
+    <color name="manager_line">#D2E0FB</color>
+    <color name="finance">#805BBB</color>
+    <color name="finance_light">#F1EBFB</color>
+    <color name="finance_line">#E4D8F5</color>
+    <color name="employee">#A87528</color>
+    <color name="employee_light">#FFF2DF</color>
+    <color name="employee_line">#F4DFBD</color>
+</resources>
