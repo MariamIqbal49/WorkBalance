@@ -52,11 +52,42 @@ public final class MainActivity extends Activity {
 
     private void showRole(String role) {
         page.removeAllViews();
-        page.addView(label(role + " workspace", 26, R.color.wb_navy));
-        page.addView(label("Role selected", 16, R.color.muted));
+        page.setPadding(24, 40, 24, 24);
+        TextView header = label(role + " dashboard", 26, R.color.wb_navy);
+        page.addView(header);
+        page.addView(label("Welcome to your WorkBalance overview", 15, R.color.muted));
+
+        String first = role.equals("Employee") ? "My shifts" : "Team overview";
+        String second = role.equals("Finance") ? "Monthly payroll" : "Upcoming work";
+        addCard(first, role.equals("HR") ? "25 active team members" : "Your people and workload");
+        addCard(second, role.equals("Manager") ? "3 coverage requests" : "Plans and updates at a glance");
+
+        LinearLayout navigation = new LinearLayout(this);
+        navigation.setOrientation(LinearLayout.HORIZONTAL);
+        for (String tab : new String[] {"Home", "Schedule", "Team", "Profile"}) {
+            Button item = new Button(this);
+            item.setText(tab);
+            item.setTextSize(12);
+            item.setOnClickListener(v -> header.setText(role + " · " + tab));
+            navigation.addView(item, new LinearLayout.LayoutParams(0, 52, 1));
+        }
+        page.addView(navigation);
+
         Button back = new Button(this);
-        back.setText("Choose another role");
+        back.setText("Switch role");
         back.setOnClickListener(v -> showRoles());
         page.addView(back);
+        setContentView(page);
+    }
+
+    private void addCard(String title, String detail) {
+        TextView card = label(title + "\n" + detail, 18, R.color.wb_navy);
+        card.setBackgroundColor(Color.WHITE);
+        card.setPadding(18, 24, 18, 24);
+        LinearLayout.LayoutParams params =
+                new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.setMargins(0, 18, 0, 0);
+        page.addView(card, params);
     }
 }

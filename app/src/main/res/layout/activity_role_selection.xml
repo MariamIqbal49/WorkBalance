@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Block">
+    <TextView
+        style="@style/Small"
+        android:text="@string/workforce" />
+    <TextView
+        style="@style/Section"
+        android:text="@string/choose_role"
+        android:textSize="@dimen/text_26" />
+    <LinearLayout
+        style="@style/Horizontal"
+        android:id="@+id/role_hr"
+        android:background="@drawable/hero_hr"
+        android:gravity="center_vertical"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:layout_marginTop="@dimen/space_12"
+        android:padding="@dimen/space_16">
+        <ImageView
+            android:layout_width="@dimen/space_32"
+            android:layout_height="@dimen/space_32"
+            android:src="@drawable/ic_people"
+            android:tint="@color/hr"
+            android:importantForAccessibility="no" />
+        <LinearLayout
+            style="@style/Block"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:paddingStart="@dimen/space_14"
+            android:paddingEnd="@dimen/space_6">
+            <TextView
+                style="@style/Label"
+                android:textStyle="bold"
+                android:paddingTop="0dp"
+                android:text="@string/hr_name" />
+            <TextView
+                style="@style/Small"
+                android:text="@string/hr_detail" />
+        </LinearLayout>
+        <TextView
+            style="@style/Label"
+            android:layout_width="wrap_content"
+            android:text="›"
+            android:textColor="@color/hr"
+            android:textSize="@dimen/text_26" />
+    </LinearLayout>
+    <LinearLayout
+        style="@style/Horizontal"
+        android:id="@+id/role_manager"
+        android:background="@drawable/hero_manager"
+        android:gravity="center_vertical"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:layout_marginTop="@dimen/space_12"
+        android:padding="@dimen/space_16">
+        <ImageView
+            android:layout_width="@dimen/space_32"
+            android:layout_height="@dimen/space_32"
+            android:src="@drawable/ic_plan"
+            android:tint="@color/manager"
+            android:importantForAccessibility="no" />
+        <LinearLayout
+            style="@style/Block"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:paddingStart="@dimen/space_14"
+            android:paddingEnd="@dimen/space_6">
+            <TextView
+                style="@style/Label"
+                android:textStyle="bold"
+                android:paddingTop="0dp"
+                android:text="@string/manager_name" />
+            <TextView
+                style="@style/Small"
+                android:text="@string/manager_detail" />
+        </LinearLayout>
+        <TextView
+            style="@style/Label"
+            android:layout_width="wrap_content"
+            android:text="›"
+            android:textColor="@color/manager"
+            android:textSize="@dimen/text_26" />
+    </LinearLayout>
+    <LinearLayout
+        style="@style/Horizontal"
+        android:id="@+id/role_finance"
+        android:background="@drawable/hero_finance"
+        android:gravity="center_vertical"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:layout_marginTop="@dimen/space_12"
+        android:padding="@dimen/space_16">
+        <ImageView
+            android:layout_width="@dimen/space_32"
+            android:layout_height="@dimen/space_32"
+            android:src="@drawable/ic_wallet"
+            android:tint="@color/finance"
+            android:importantForAccessibility="no" />
+        <LinearLayout
+            style="@style/Block"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:paddingStart="@dimen/space_14"
+            android:paddingEnd="@dimen/space_6">
+            <TextView
+                style="@style/Label"
+                android:textStyle="bold"
+                android:paddingTop="0dp"
+                android:text="@string/finance_name" />
+            <TextView
+                style="@style/Small"
+                android:text="@string/finance_detail" />
+        </LinearLayout>
+        <TextView
+            style="@style/Label"
+            android:layout_width="wrap_content"
+            android:text="›"
+            android:textColor="@color/finance"
+            android:textSize="@dimen/text_26" />
+    </LinearLayout>
+    <LinearLayout
+        style="@style/Horizontal"
+        android:id="@+id/role_employee"
+        android:background="@drawable/hero_employee"
+        android:gravity="center_vertical"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:layout_marginTop="@dimen/space_12"
+        android:padding="@dimen/space_16">
+        <ImageView
+            android:layout_width="@dimen/space_32"
+            android:layout_height="@dimen/space_32"
+            android:src="@drawable/ic_clock"
+            android:tint="@color/employee"
+            android:importantForAccessibility="no" />
+        <LinearLayout
+            style="@style/Block"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:paddingStart="@dimen/space_14"
+            android:paddingEnd="@dimen/space_6">
+            <TextView
+                style="@style/Label"
+                android:textStyle="bold"
+                android:paddingTop="0dp"
+                android:text="@string/employee_name" />
+            <TextView
+                style="@style/Small"
+                android:text="@string/employee_detail" />
+        </LinearLayout>
+        <TextView
+            style="@style/Label"
+            android:layout_width="wrap_content"
+            android:text="›"
+            android:textColor="@color/employee"
+            android:textSize="@dimen/text_26" />
+    </LinearLayout>
+</LinearLayout>

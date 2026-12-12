@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Block">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style
+        name="Label"
+        parent="Block">
+        <item name="android:textSize">@dimen/text_15</item>
+        <item name="android:textColor">@color/wb_navy</item>
+        <item name="android:paddingTop">@dimen/space_8</item>
+        <item name="android:paddingBottom">@dimen/space_4</item>
+    </style>
+    <style
+        name="Field"
+        parent="Label">
+        <item name="android:minHeight">@dimen/space_48</item>
+        <item name="android:inputType">textCapSentences</item>
+        <item name="android:textSize">@dimen/text_16</item>
+    </style>
+    <style
+        name="Action"
+        parent="Block">
+        <item name="android:minHeight">@dimen/space_48</item>
+        <item name="android:layout_marginTop">@dimen/space_6</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/wb_white</item>
+        <item name="android:backgroundTint">@color/action_background</item>
+    </style>
+    <style
+        name="ToolbarButton"
+        parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">@dimen/space_48</item>
+        <item name="android:textSize">@dimen/text_13</item>
+        <item name="android:textColor">@color/wb_white</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style
+        name="RowButton"
+        parent="Action">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@color/secondary_text</item>
+        <item name="android:backgroundTint">@color/secondary_surface</item>
+    </style>
+    <style
+        name="Section"
+        parent="Label">
+        <item name="android:textSize">@dimen/text_18</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingTop">@dimen/space_16</item>
+        <item name="android:paddingBottom">@dimen/space_8</item>
+    </style>
+    <style
+        name="Horizontal"
+        parent="Block">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:baselineAligned">false</item>
+    </style>
+    <style
+        name="Tile"
+        parent="Block">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">@dimen/space_4</item>
+        <item name="android:background">@drawable/card</item>
+        <item name="android:padding">@dimen/space_12</item>
+    </style>
+    <style
+        name="Small"
+        parent="Label">
+        <item name="android:textSize">@dimen/text_13</item>
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:paddingTop">@dimen/space_2</item>
+    </style>
+    <style
+        name="Quick"
+        parent="Action">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">@dimen/space_4</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@drawable/card</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:textColor">@color/wb_navy</item>
+        <item name="android:padding">@dimen/space_10</item>
+        <item name="android:textSize">@dimen/text_14</item>
+        <item name="android:minHeight">@dimen/space_60</item>
+    </style>
+    <style
+        name="Tab"
+        parent="ToolbarButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@color/wb_teal</item>
+        <item name="android:padding">@dimen/space_5</item>
+        <item name="android:drawablePadding">@dimen/space_3</item>
+        <item name="android:textSize">@dimen/text_12</item>
+        <item name="android:minHeight">@dimen/space_54</item>
+    </style>
+</resources>

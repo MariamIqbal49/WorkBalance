@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Block">
+    <TextView
+        style="@style/Label"
+        android:text="@string/absence"
+        android:labelFor="@id/absent" />
+    <Spinner
+        android:id="@+id/absent"
+        style="@style/Block"
+        android:minHeight="@dimen/space_48" />
+    <TextView
+        style="@style/Label"
+        android:text="@string/duty"
+        android:labelFor="@id/job" />
+    <EditText
+        android:id="@+id/job"
+        style="@style/Field" />
+    <TextView
+        style="@style/Label"
+        android:text="@string/skills"
+        android:labelFor="@id/requiredSkills" />
+    <EditText
+        android:id="@+id/requiredSkills"
+        style="@style/Field"
+        android:inputType="textMultiLine" />
+    <TextView
+        style="@style/Label"
+        android:text="@string/mandatory"
+        android:labelFor="@id/mandatory" />
+    <EditText
+        android:id="@+id/mandatory"
+        style="@style/Field" />
+</LinearLayout>

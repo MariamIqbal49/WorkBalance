@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Block">
+    <TextView
+        style="@style/Small"
+        android:id="@+id/date_label" />
+    <LinearLayout
+        style="@style/Block"
+        android:background="@drawable/hero_finance"
+        android:padding="@dimen/space_16"
+        android:layout_marginTop="@dimen/space_8">
+        <TextView
+            style="@style/Small"
+            android:textColor="@color/finance"
+            android:textStyle="bold"
+            android:text="@string/finance_tag"
+            android:drawableStart="@drawable/ic_wallet"
+            android:drawableTint="@color/finance"
+            android:drawablePadding="@dimen/space_8"
+            android:gravity="center_vertical" />
+        <TextView
+            style="@style/Section"
+            android:textSize="@dimen/text_23"
+            android:text="@string/finance_headline" />
+        <TextView
+            style="@style/Label"
+            android:paddingTop="0dp"
+            android:text="@string/finance_detail" />
+        <Button
+            style="@style/Action"
+            android:id="@+id/primary_action"
+            android:text="@string/finance_cta" />
+    </LinearLayout>
+    <TextView
+        style="@style/Section"
+        android:text="@string/quick_actions" />
+    <LinearLayout style="@style/Horizontal">
+        <Button
+            style="@style/Quick"
+            android:id="@+id/action_0"
+            android:text="@string/finance_action_0" />
+        <Button
+            style="@style/Quick"
+            android:id="@+id/action_1"
+            android:text="@string/finance_action_1" />
+    </LinearLayout>
+    <LinearLayout style="@style/Horizontal">
+        <Button
+            style="@style/Quick"
+            android:id="@+id/action_2"
+            android:text="@string/finance_action_2" />
+    </LinearLayout>
+    <LinearLayout style="@style/Horizontal">
+        <LinearLayout
+            style="@style/Tile"
+            android:layout_height="match_parent">
+            <TextView
+                style="@style/Label"
+                android:id="@+id/value_0"
+                android:textSize="@dimen/text_24"
+                android:textStyle="bold"
+                android:textColor="@color/finance"
+                android:paddingTop="0dp" />
+            <TextView
+                style="@style/Small"
+                android:text="@string/finance_metric_0" />
+        </LinearLayout>
+        <LinearLayout
+            style="@style/Tile"
+            android:layout_height="match_parent">
+            <TextView
+                style="@style/Label"
+                android:id="@+id/value_1"
+                android:textSize="@dimen/text_24"
+                android:textStyle="bold"
+                android:textColor="@color/finance"
+                android:paddingTop="0dp" />
+            <TextView
+                style="@style/Small"
+                android:text="@string/finance_metric_1" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout style="@style/Horizontal">
+        <LinearLayout
+            style="@style/Tile"
+            android:layout_height="match_parent">
+            <TextView
+                style="@style/Label"
+                android:id="@+id/value_2"
+                android:textSize="@dimen/text_24"
+                android:textStyle="bold"
+                android:textColor="@color/finance"
+                android:paddingTop="0dp" />
+            <TextView
+                style="@style/Small"
+                android:text="@string/finance_metric_2" />
+        </LinearLayout>
+        <LinearLayout
+            style="@style/Tile"
+            android:layout_height="match_parent">
+            <TextView
+                style="@style/Label"
+                android:id="@+id/value_3"
+                android:textSize="@dimen/text_24"
+                android:textStyle="bold"
+                android:textColor="@color/finance"
+                android:paddingTop="0dp" />
+            <TextView
+                style="@style/Small"
+                android:text="@string/finance_metric_3" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

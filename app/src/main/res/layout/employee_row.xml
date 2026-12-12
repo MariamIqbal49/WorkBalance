@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Block"
+    android:background="@drawable/card"
+    android:padding="@dimen/space_16"
+    android:layout_marginTop="@dimen/space_12">
+    <TextView
+        android:id="@+id/heading"
+        style="@style/Label"
+        android:paddingTop="0dp"
+        android:textSize="@dimen/text_18"
+        android:textStyle="bold" />
+    <TextView
+        style="@style/Label"
+        android:id="@+id/details" />
+    <LinearLayout
+        style="@style/Block"
+        android:orientation="horizontal">
+        <Button
+            style="@style/RowButton"
+            android:id="@+id/edit_employee"
+            android:text="@string/edit" />
+        <Button
+            style="@style/RowButton"
+            android:id="@+id/change_status"
+            android:text="@string/status" />
+    </LinearLayout>
+</LinearLayout>
