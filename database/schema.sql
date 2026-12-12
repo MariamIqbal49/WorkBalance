@@ -1,0 +1,18 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE staff(id INTEGER PRIMARY KEY,name TEXT COLLATE NOCASE,title TEXT,dept TEXT,skills TEXT,regular INTEGER,capacity INTEGER,prior REAL,salary INTEGER,away TEXT DEFAULT '',untilDay TEXT DEFAULT '', UNIQUE(name,dept));
+CREATE TABLE accounts(id INTEGER PRIMARY KEY,email TEXT COLLATE NOCASE UNIQUE,role TEXT,dept TEXT,staff INTEGER UNIQUE REFERENCES staff(id),salt TEXT,digest TEXT);
+CREATE TABLE requests(id INTEGER PRIMARY KEY,absent INTEGER REFERENCES staff(id),dept TEXT,title TEXT,reason TEXT,start TEXT,finish TEXT,hours INTEGER,skills TEXT,mandatory TEXT,details TEXT,status TEXT DEFAULT 'Pending',notes TEXT DEFAULT '',lead INTEGER REFERENCES staff(id),backup INTEGER REFERENCES staff(id),standby TEXT DEFAULT '',intervalDays INTEGER DEFAULT 14,due TEXT DEFAULT '',returned TEXT DEFAULT '');
+CREATE TABLE tasks(id INTEGER PRIMARY KEY,request INTEGER REFERENCES requests(id),title TEXT,hours INTEGER,skills TEXT);
+CREATE TABLE duties(id INTEGER PRIMARY KEY,request INTEGER REFERENCES requests(id),staff INTEGER REFERENCES staff(id),hours INTEGER,pay INTEGER,state TEXT,brief TEXT,checks INTEGER DEFAULT 0,notes TEXT DEFAULT '',answered TEXT DEFAULT '');
+CREATE TABLE shares(duty INTEGER REFERENCES duties(id),task INTEGER REFERENCES tasks(id),hours INTEGER,PRIMARY KEY(duty,task));
+CREATE TABLE reviews(id INTEGER PRIMARY KEY,request INTEGER REFERENCES requests(id),day TEXT,workload TEXT,notes TEXT);
+CREATE TABLE extra(id INTEGER PRIMARY KEY,duty INTEGER REFERENCES duties(id),day TEXT,hours REAL,work TEXT,state TEXT DEFAULT 'Pending',flag INTEGER DEFAULT 0,note TEXT DEFAULT '',action TEXT DEFAULT '');
+CREATE TABLE payroll(id INTEGER PRIMARY KEY,staff INTEGER REFERENCES staff(id),period TEXT,basic INTEGER,allowance INTEGER,hours REAL,rate INTEGER,tax INTEGER,deductions INTEGER,net REAL,actual REAL,state TEXT,note TEXT,paid TEXT,UNIQUE(staff,period));
+CREATE TABLE concerns(id INTEGER PRIMARY KEY,staff INTEGER REFERENCES staff(id),category TEXT,title TEXT,details TEXT,day TEXT,state TEXT DEFAULT 'Open');
+CREATE TABLE replies(id INTEGER PRIMARY KEY,concern INTEGER REFERENCES concerns(id),day TEXT,author TEXT,note TEXT);
+CREATE TABLE alerts(id INTEGER PRIMARY KEY,recipient TEXT,message TEXT,day TEXT,seen INTEGER DEFAULT 0);
+CREATE TABLE status_log(id INTEGER PRIMARY KEY,staff INTEGER REFERENCES staff(id),day TEXT,label TEXT,note TEXT,author TEXT);
+CREATE INDEX workload ON duties(staff,state);
+CREATE INDEX logs ON extra(duty,day);
+CREATE INDEX inbox ON alerts(recipient,seen);
+PRAGMA user_version=4;

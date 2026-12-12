@@ -3,8 +3,12 @@
     <application
         android:allowBackup="false"
         android:icon="@drawable/ic_workbalance"
+        android:roundIcon="@drawable/ic_workbalance"
         android:label="@string/app_name"
-        android:theme="@style/Theme.WorkBalance">
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/Theme.WorkBalance"
+        android:enableOnBackInvokedCallback="false">
         <activity
             android:name=".MainActivity"
             android:exported="true"
