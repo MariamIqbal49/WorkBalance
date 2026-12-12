@@ -9,10 +9,12 @@ import android.widget.Button;
 
 public final class MainActivity extends Activity {
     private LinearLayout page;
+    private Database database;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        database = new Database(this);
         showRoles();
     }
 
@@ -25,7 +27,8 @@ public final class MainActivity extends Activity {
         TextView title = label("Choose your role", 28, R.color.wb_navy);
         page.addView(title);
         TextView welcome = new TextView(this);
-        welcome.setText("WorkBalance brings your team together.");
+        welcome.setText("WorkBalance brings your team together.\n"
+                + database.employeeCount() + " demo employees in SQLite");
         welcome.setTextColor(getColor(R.color.muted));
         welcome.setPadding(0, 8, 0, 24);
         page.addView(welcome);
@@ -78,6 +81,12 @@ public final class MainActivity extends Activity {
         back.setOnClickListener(v -> showRoles());
         page.addView(back);
         setContentView(page);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (database != null) database.close();
+        super.onDestroy();
     }
 
     private void addCard(String title, String detail) {
